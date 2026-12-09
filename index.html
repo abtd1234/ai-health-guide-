@@ -116,14 +116,58 @@ Assess Symptoms
 </section>
 
 <section class="card">
-<h2 id="sensesTitle">Five Senses</h2>
-<p id="sensesInfo">
-Sight • Hearing • Smell • Taste • Touch
-</p>
-<p id="sensesNote">
-This module will collect safe observations
-and reported changes in the five senses.
-</p>
+<h2 id="sensesTitle">Five Senses Assessment</h2>
+
+<label>Sight / ማየት</label>
+<select id="sight">
+<option value="">Select observation</option>
+<option>Normal</option>
+<option>Blurred vision</option>
+<option>Red eyes</option>
+<option>Other change</option>
+</select>
+
+<label>Hearing / መስማት</label>
+<select id="hearing">
+<option value="">Select observation</option>
+<option>Normal</option>
+<option>Reduced hearing</option>
+<option>Ringing sound</option>
+<option>Other change</option>
+</select>
+
+<label>Smell / ማሽተት</label>
+<select id="smell">
+<option value="">Select observation</option>
+<option>Normal</option>
+<option>Reduced smell</option>
+<option>Loss of smell</option>
+<option>Other change</option>
+</select>
+
+<label>Taste / መቅመስ</label>
+<select id="taste">
+<option value="">Select observation</option>
+<option>Normal</option>
+<option>Reduced taste</option>
+<option>Loss of taste</option>
+<option>Other change</option>
+</select>
+
+<label>Touch / መንካት</label>
+<select id="touch">
+<option value="">Select observation</option>
+<option>Normal</option>
+<option>Numbness</option>
+<option>Pain</option>
+<option>Other change</option>
+</select>
+
+<button onclick="assessSenses()">
+Assess Five Senses
+</button>
+
+<p id="sensesResult"></p>
 </section>
 
 <section class="card">
