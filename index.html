@@ -255,6 +255,29 @@ function assessSymptoms(){
  "Reported symptoms: "+selected.join(", ")+
  ". These symptoms alone cannot establish a diagnosis. Please consult a health professional.";
 }
+ function assessSenses(){
+ const fields=["sight","hearing","smell","taste","touch"];
+
+ let report=[];
+
+ fields.forEach(id=>{
+  const value=document.getElementById(id).value;
+  if(value){
+   report.push(id+": "+value);
+  }
+ });
+
+ const output=document.getElementById("sensesResult");
+
+ if(report.length===0){
+  output.textContent="Please enter observations.";
+  return;
+ }
+
+ output.textContent=
+ "Recorded observations: "+report.join(" | ")+
+ ". These observations do not establish a diagnosis.";
+}
 </script>
 
 </body>
