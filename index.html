@@ -96,6 +96,27 @@ Save Information
 </button>
 <p id="patientMessage"></p>
 </section>
+ <section class="card">
+<h2>Health History / የጤና ታሪክ</h2>
+
+<label>Previous health conditions / የቀድሞ የጤና ችግሮች</label>
+<textarea id="healthHistory"
+placeholder="Enter information"></textarea>
+
+<label>Current medicines / አሁን የሚወስዱት መድኃኒት</label>
+<textarea id="currentMedicines"
+placeholder="Enter medicine information"></textarea>
+
+<label>Allergies / አለርጂ</label>
+<textarea id="allergies"
+placeholder="Enter known allergies"></textarea>
+
+<button onclick="saveHealthHistory()">
+Save Health History
+</button>
+
+<p id="historyMessage"></p>
+</section>
 
 <section class="card">
 <h2 id="symptomTitle">Symptom Assessment</h2>
@@ -311,6 +332,22 @@ function savePatient(){
  "Recorded observations: "+report.join(" | ")+
  ". These observations do not establish a diagnosis.";
 }
+function saveHealthHistory(){
+
+ const history={
+  conditions:document.getElementById("healthHistory").value,
+  medicines:document.getElementById("currentMedicines").value,
+  allergies:document.getElementById("allergies").value
+ };
+
+ localStorage.setItem(
+  "health_history",
+  JSON.stringify(history)
+ );
+
+ document.getElementById("historyMessage").textContent=
+ "Health history saved on this device.";
+} 
 </script>
 
 </body>
