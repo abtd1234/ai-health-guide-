@@ -1,4 +1,208 @@
-if(selected.length===0){
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e8b">
+<title>AI Health Guide</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f7f8;
+ color:#18343b;
+}
+header{
+ background:#087e8b;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+header h1{margin:0 0 8px}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ padding:12px;
+ background:white;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 16px;
+ background:#087e8b;
+ color:white;
+ cursor:pointer;
+}
+main{
+ max-width:850px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 2px 10px #00000010;
+}
+.card h2{color:#087e8b}
+input,select{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #ccd9dc;
+ border-radius:8px;
+}
+footer{text-align:center;padding:20px;color:#567}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AI Health Guide</h1>
+<p id="subtitle">Your Bilingual Health Assistant</p>
+</header>
+
+<nav>
+<button onclick="setLanguage('en')">English</button>
+<button onclick="setLanguage('am')">አማርኛ</button>
+</nav>
+
+<main>
+<section class="card">
+<h2 id="welcome">Welcome to AI Health Guide</h2>
+<p id="intro">
+Explore health information and understand your symptoms.
+</p>
+</section>
+
+<section class="card">
+<h2 id="patientTitle">Patient Information</h2>
+
+<input id="patientName" placeholder="Patient name">
+
+<input id="patientAge" type="number"
+placeholder="Age">
+
+<select id="patientSex">
+<option value="">Select sex</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+<button onclick="savePatient()" id="saveBtn">
+Save Information
+</button>
+<p id="patientMessage"></p>
+</section>
+
+<section class="card">
+<h2 id="symptomTitle">Symptom Assessment</h2>
+<p id="symptomInfo">
+Select the symptoms you are experiencing.
+</p>
+
+<label><input type="checkbox" value="Fever"> Fever</label>
+<label><input type="checkbox" value="Cough"> Cough</label>
+<label><input type="checkbox" value="Headache"> Headache</label>
+<label><input type="checkbox" value="Fatigue"> Fatigue</label>
+<label><input type="checkbox" value="Pain"> Pain</label>
+
+<button onclick="assessSymptoms()" id="assessBtn">
+Assess Symptoms
+</button>
+<p id="result"></p>
+</section>
+
+<section class="card">
+<h2 id="sensesTitle">Five Senses</h2>
+<p id="sensesInfo">
+Sight • Hearing • Smell • Taste • Touch
+</p>
+<p id="sensesNote">
+This module will collect safe observations
+and reported changes in the five senses.
+</p>
+</section>
+
+<section class="card">
+<h2>Medical Safety</h2>
+<p>
+This app provides health information, not a
+medical diagnosis or prescription. Seek
+professional medical care when needed.
+</p>
+</section>
+</main>
+
+<footer>
+AI Health Guide | Health Information Assistant
+</footer>
+
+<script>
+let language="en";
+
+function setLanguage(lang){
+ language=lang;
+
+ const en={
+ subtitle:"Your Bilingual Health Assistant",
+ welcome:"Welcome to AI Health Guide",
+ intro:"Explore health information and understand your symptoms.",
+ patientTitle:"Patient Information",
+ saveBtn:"Save Information",
+ symptomTitle:"Symptom Assessment",
+ symptomInfo:"Select the symptoms you are experiencing.",
+ assessBtn:"Assess Symptoms",
+ sensesTitle:"Five Senses",
+ sensesInfo:"Sight • Hearing • Smell • Taste • Touch",
+ sensesNote:"This module will collect safe observations and reported changes in the five senses."
+ };
+
+ const am={
+ subtitle:"የጤና መረጃ ረዳትዎ",
+ welcome:"ወደ AI Health Guide እንኳን በደህና መጡ",
+ intro:"የጤና መረጃ ያግኙ እና የበሽታ ምልክቶችን ይመርምሩ።",
+ patientTitle:"የታካሚ መረጃ",
+ saveBtn:"መረጃ መዝግብ",
+ symptomTitle:"የምልክት ግምገማ",
+ symptomInfo:"የሚሰማዎትን ምልክቶች ይምረጡ።",
+ assessBtn:"ምልክቶችን ገምግም",
+ sensesTitle:"አምስቱ የስሜት ህዋሳት",
+ sensesInfo:"ማየት • መስማት • ማሽተት • መቅመስ • መንካት",
+ sensesNote:"ይህ ክፍል ደህንነቱ የተጠበቀ የምልከታ መረጃ ይሰበስባል።"
+ };
+
+ const t=lang==="am"?am:en;
+ for(const id in t){
+  document.getElementById(id).textContent=t[id];
+ }
+}
+
+function savePatient(){
+ const name=document.getElementById("patientName").value;
+ const age=document.getElementById("patientAge").value;
+
+ if(!name||!age||Number(age)<0){
+  alert("Enter a valid name and age.");
+  return;
+ }
+
+ document.getElementById("patientMessage").textContent=
+ "Information entered successfully.";
+}
+
+function assessSymptoms(){
+ const selected=[
+ ...document.querySelectorAll(
+ 'input[type="checkbox"]:checked'
+ )
+ ].map(x=>x.value);
+
+ const result=document.getElementById("result");
+
+ if(selected.length===0){
   result.textContent="Please select a symptom.";
   return;
  }
