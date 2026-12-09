@@ -237,7 +237,8 @@ function savePatient(){
  "Information entered successfully.";
 }
 
-function assessSymptoms(){
+ function assessSymptoms(){
+
  const selected=[
  ...document.querySelectorAll(
  'input[type="checkbox"]:checked'
@@ -247,13 +248,25 @@ function assessSymptoms(){
  const result=document.getElementById("result");
 
  if(selected.length===0){
-  result.textContent="Please select a symptom.";
+  result.textContent="Please select symptoms.";
+  return;
+ }
+
+ const urgentWords=[
+ "Chest pain",
+ "Difficulty breathing"
+ ];
+
+ if(selected.some(s=>urgentWords.includes(s))){
+  result.textContent=
+  "URGENT: Seek immediate medical attention.";
   return;
  }
 
  result.textContent=
- "Reported symptoms: "+selected.join(", ")+
- ". These symptoms alone cannot establish a diagnosis. Please consult a health professional.";
+ "Your reported symptoms: "+
+ selected.join(", ")+
+ ". These symptoms can have different causes. This app cannot diagnose a disease. Please consult a qualified healthcare professional.";
 }
  function assessSenses(){
  const fields=["sight","hearing","smell","taste","touch"];
