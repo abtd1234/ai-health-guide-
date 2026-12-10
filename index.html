@@ -367,6 +367,56 @@ function saveHealthHistory(){
    "Unable to save information on this device.";
  }
 }
+ function generateHealthSummary(language="en"){
+
+ const symptoms=[
+  ...document.querySelectorAll(
+   'input[type="checkbox"]:checked'
+  )
+ ].map(item=>item.value);
+
+ const senses=["sight","hearing","smell","taste","touch"];
+
+ const observations=senses
+  .map(id=>{
+   const field=document.getElementById(id);
+   return field && field.value
+    ? id+": "+field.value
+    : "";
+  })
+  .filter(Boolean);
+
+ const urgent=[
+  "Chest pain",
+  "Difficulty breathing"
+ ];
+
+ const result=document.getElementById("result");
+
+ if(symptoms.some(item=>urgent.includes(item))){
+  result.textContent=language==="am"
+   ? "አስቸኳይ፦ አሁኑኑ የሕክምና እርዳታ ይፈልጉ።"
+   : "URGENT: Seek emergency medical care now.";
+  return;
+ }
+
+ if(symptoms.length===0 && observations.length===0){
+  result.textContent=language==="am"
+   ? "እባክዎ ምልክቶችን ወይም ምልከታዎችን ያስገቡ።"
+   : "Please enter symptoms or observations first.";
+  return;
+ }
+
+ const summary=language==="am"
+  ? "የተመዘገቡ ምልክቶች፦ "+symptoms.join(", ")+
+    "። የስሜት ህዋሳት ምልከታ፦ "+observations.join(", ")+
+    "። ይህ መረጃ ምርመራ አይደለም። የጤና ባለሙያን ያማክሩ።"
+  : "Reported symptoms: "+symptoms.join(", ")+
+    ". Sensory observations: "+observations.join(", ")+
+    ". This is an information summary, not a diagnosis. Consult a qualified healthcare professional.";
+
+ result.textContent=summary;
+}
    <script>
 
 </body>
