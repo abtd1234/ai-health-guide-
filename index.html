@@ -304,6 +304,18 @@ function savePatient(){
   alert("Enter a valid name and age.");
   return;
  }
+function savePatient(){
+
+ const name=document.getElementById("patientName").value.trim();
+ const age=document.getElementById("patientAge").value;
+ const sex=document.getElementById("patientSex")
+   ? document.getElementById("patientSex").value
+   : "";
+
+ if(!name || !age || !Number.isFinite(Number(age)) || Number(age)<0){
+  alert("Enter a valid name and age.");
+  return;
+ }
 
  const patient={
   name:name,
@@ -325,7 +337,21 @@ function savePatient(){
    "Unable to save information.";
  }
 }
- function assessSenses(){
+
+function loadPatient(){
+ const saved=localStorage.getItem("patient_information");
+
+ if(!saved) return;
+
+ const patient=JSON.parse(saved);
+
+ document.getElementById("patientName").value=patient.name || "";
+ document.getElementById("patientAge").value=patient.age || "";
+
+ const sexField=document.getElementById("patientSex");
+ if(sexField) sexField.value=patient.sex || "";
+}  
+  function assessSenses(){
  const fields=["sight","hearing","smell","taste","touch"];
 
  let report=[];
