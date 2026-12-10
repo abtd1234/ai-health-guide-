@@ -354,15 +354,21 @@ function saveHealthHistory(){
   allergies:document.getElementById("allergies").value
  };
 
- localStorage.setItem(
-  "health_history",
-  JSON.stringify(history)
- );
+ try {
+  localStorage.setItem(
+   "health_history",
+   JSON.stringify(history)
+  );
 
- document.getElementById("historyMessage").textContent=
- "Health history saved on this device.";
-} 
-</script>
+  document.getElementById("historyMessage").textContent=
+   "Health history saved on this device. Do not use this prototype for real patient records.";
+
+ } catch(error) {
+  document.getElementById("historyMessage").textContent=
+   "Unable to save information on this device.";
+ }
+}
+   <script>
 
 </body>
 </html>
