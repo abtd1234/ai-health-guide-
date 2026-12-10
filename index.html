@@ -292,18 +292,7 @@ function savePatient(){
  "Information entered successfully.";
 }
 
- function savePatient(){
-
- const name=document.getElementById("patientName").value.trim();
- const age=document.getElementById("patientAge").value;
- const sex=document.getElementById("patientSex")
-   ? document.getElementById("patientSex").value
-   : "";
-
- if(!name || !age || !Number.isFinite(Number(age)) || Number(age)<0){
-  alert("Enter a valid name and age.");
-  return;
- }
+ 
 function savePatient(){
 
  const name=document.getElementById("patientName").value.trim();
@@ -446,7 +435,8 @@ const result=document.getElementById("healthAnalysisResult");
 
  result.textContent=summary;
 }
-   </script>
+ window.addEventListener("DOMContentLoaded", loadPatient); 
+</script>
 
 <section class="card">
   <h2>AI Health Analysis</h2>
