@@ -275,6 +275,9 @@ function setLanguage(lang){
   document.getElementById(id).textContent=t[id];
  }
 }
+function runHealthAnalysis(){
+ generateHealthSummary(language);
+} 
 
 function savePatient(){
  const name=document.getElementById("patientName").value;
