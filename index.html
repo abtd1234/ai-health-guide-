@@ -311,9 +311,12 @@ function savePatient(){
 
  if(selected.some(s=>urgentWords.includes(s))){
   result.textContent=
-  "URGENT: Seek immediate medical attention.";
+  "URGENT: Chest pain or difficulty breathing can be serious. Seek emergency medical care now. Do not wait for this app's assessment.";
+  result.style.color="red";
   return;
  }
+
+ result.style.color="inherit";
 
  result.textContent=
  "Your reported symptoms: "+
