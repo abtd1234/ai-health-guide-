@@ -289,39 +289,38 @@ function savePatient(){
  "Information entered successfully.";
 }
 
- function assessSymptoms(){
+ function savePatient(){
 
- const selected=[
- ...document.querySelectorAll(
- 'input[type="checkbox"]:checked'
- )
- ].map(x=>x.value);
+ const name=document.getElementById("patientName").value.trim();
+ const age=document.getElementById("patientAge").value;
+ const sex=document.getElementById("patientSex")
+   ? document.getElementById("patientSex").value
+   : "";
 
- const result=document.getElementById("result");
-
- if(selected.length===0){
-  result.textContent="Please select symptoms.";
+ if(!name || !age || !Number.isFinite(Number(age)) || Number(age)<0){
+  alert("Enter a valid name and age.");
   return;
  }
 
- const urgentWords=[
- "Chest pain",
- "Difficulty breathing"
- ];
+ const patient={
+  name:name,
+  age:Number(age),
+  sex:sex
+ };
 
- if(selected.some(s=>urgentWords.includes(s))){
-  result.textContent=
-  "URGENT: Chest pain or difficulty breathing can be serious. Seek emergency medical care now. Do not wait for this app's assessment.";
-  result.style.color="red";
-  return;
+ try {
+  localStorage.setItem(
+   "patient_information",
+   JSON.stringify(patient)
+  );
+
+  document.getElementById("patientMessage").textContent=
+   "Information saved on this device.";
+
+ } catch(error) {
+  document.getElementById("patientMessage").textContent=
+   "Unable to save information.";
  }
-
- result.style.color="inherit";
-
- result.textContent=
- "Your reported symptoms: "+
- selected.join(", ")+
- ". These symptoms can have different causes. This app cannot diagnose a disease. Please consult a qualified healthcare professional.";
 }
  function assessSenses(){
  const fields=["sight","hearing","smell","taste","touch"];
